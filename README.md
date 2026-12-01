@@ -1,6 +1,7 @@
 # Native Notes Application
 
-Socialify Image:
+
+## Socialify Image:
 
 
 <img src="https://socialify.git.ci/Thulile18/Native-Notes-Application/image?language=1&owner=1&name=1&stargazers=1&theme=Light" alt="Native-Notes-Application" width="640" height="320" />
