@@ -9,7 +9,13 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
-import { COLORS } from "../constants/theme";
+import {
+  CATEGORY_COLORS,
+  COLORS,
+  FONT_SIZES,
+  RADIUS,
+  SPACING,
+} from "../constants/theme";
 import { useAuth } from "../context/AuthContext";
 import { Note } from "../types";
 import { getNotes, saveNotes } from "../utils/storage";
@@ -21,7 +27,6 @@ type Props = {
 export default function NotesList({ category }: Props) {
   const { user } = useAuth();
   const router = useRouter();
-
   const [notes, setNotes] = useState<Note[]>([]);
   const [searchText, setSearchText] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
@@ -118,19 +123,20 @@ export default function NotesList({ category }: Props) {
       <TextInput
         style={styles.searchInput}
         placeholder="Search notes..."
+        placeholderTextColor={COLORS.grey}
         value={searchText}
         onChangeText={setSearchText}
       />
 
       <View style={styles.toolbar}>
-        <TouchableOpacity style={styles.smallButton} onPress={toggleSort}>
-          <Text style={styles.smallButtonText}>
+        <TouchableOpacity style={styles.secondaryButton} onPress={toggleSort}>
+          <Text style={styles.secondaryButtonText}>
             Sort: {sortOrder === "newest" ? "Newest first" : "Oldest first"}
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.smallButton} onPress={openAddForm}>
-          <Text style={styles.smallButtonText}>+ Add Note</Text>
+        <TouchableOpacity style={styles.primaryButton} onPress={openAddForm}>
+          <Text style={styles.primaryButtonText}>+ Add Note</Text>
         </TouchableOpacity>
       </View>
 
@@ -141,9 +147,15 @@ export default function NotesList({ category }: Props) {
           <Text style={styles.emptyText}>No notes found.</Text>
         }
         renderItem={({ item }) => (
-          <View style={styles.noteCard}>
+          <View
+            style={[
+              styles.noteCard,
+              { borderLeftColor: CATEGORY_COLORS[item.category] },
+            ]}
+          >
             {item.title !== "" && <Text style={styles.noteTitle}>{item.title}</Text>}
             <Text style={styles.noteText}>{item.text}</Text>
+
             <Text style={styles.dateText}>Added: {formatDate(item.dateAdded)}</Text>
             {item.dateEdited !== "" && (
               <Text style={styles.dateText}>
@@ -153,16 +165,16 @@ export default function NotesList({ category }: Props) {
 
             <View style={styles.noteButtons}>
               <TouchableOpacity
-                style={styles.editButton}
+                style={styles.secondaryButton}
                 onPress={() => openEditForm(item.id)}
               >
-                <Text style={styles.smallButtonText}>Edit</Text>
+                <Text style={styles.secondaryButtonText}>Edit</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.deleteButton}
                 onPress={() => confirmDelete(item.id)}
               >
-                <Text style={styles.smallButtonText}>Delete</Text>
+                <Text style={styles.primaryButtonText}>Delete</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -176,78 +188,85 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "column",
-    padding: 15,
+    padding: SPACING.medium,
     backgroundColor: COLORS.background,
   },
   searchInput: {
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 5,
-    padding: 10,
-    marginBottom: 10,
-    fontSize: 16,
+    borderRadius: RADIUS,
+    padding: SPACING.medium,
+    marginBottom: SPACING.medium,
+    fontSize: FONT_SIZES.body,
+    color: COLORS.text,
   },
   toolbar: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 10,
+    alignItems: "center",
+    marginBottom: SPACING.medium,
   },
-  smallButton: {
+  primaryButton: {
     backgroundColor: COLORS.primary,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 5,
+    paddingVertical: SPACING.small,
+    paddingHorizontal: SPACING.medium,
+    borderRadius: RADIUS,
   },
-  smallButtonText: {
+  primaryButtonText: {
     color: COLORS.white,
     fontWeight: "bold",
   },
+  secondaryButton: {
+    backgroundColor: COLORS.primaryLight,
+    paddingVertical: SPACING.small,
+    paddingHorizontal: SPACING.medium,
+    borderRadius: RADIUS,
+  },
+  secondaryButtonText: {
+    color: COLORS.primary,
+    fontWeight: "bold",
+  },
+  deleteButton: {
+    backgroundColor: COLORS.danger,
+    paddingVertical: SPACING.small,
+    paddingHorizontal: SPACING.medium,
+    borderRadius: RADIUS,
+    marginLeft: SPACING.small,
+  },
   noteCard: {
-    backgroundColor: COLORS.white,
-    borderRadius: 5,
-    padding: 12,
-    marginBottom: 10,
+    backgroundColor: COLORS.card,
+    borderRadius: RADIUS,
+    padding: SPACING.medium,
+    marginBottom: SPACING.medium,
     borderWidth: 1,
     borderColor: COLORS.border,
+    borderLeftWidth: SPACING.small,
   },
   noteTitle: {
-    fontSize: 18,
+    fontSize: FONT_SIZES.subtitle,
     fontWeight: "bold",
-    marginBottom: 5,
+    marginBottom: SPACING.small,
     color: COLORS.text,
   },
   noteText: {
-    fontSize: 16,
-    marginBottom: 8,
+    fontSize: FONT_SIZES.body,
+    marginBottom: SPACING.medium,
     color: COLORS.text,
   },
   dateText: {
-    fontSize: 12,
+    fontSize: FONT_SIZES.small,
     color: COLORS.grey,
   },
   noteButtons: {
     flexDirection: "row",
     justifyContent: "flex-end",
-    marginTop: 10,
-  },
-  editButton: {
-    backgroundColor: COLORS.primary,
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: 5,
-    marginRight: 10,
-  },
-  deleteButton: {
-    backgroundColor: COLORS.danger,
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: 5,
+    marginTop: SPACING.medium,
   },
   emptyText: {
     textAlign: "center",
-    marginTop: 30,
+    marginTop: SPACING.large,
     color: COLORS.grey,
-    fontSize: 16,
+    fontSize: FONT_SIZES.body,
   },
 });
