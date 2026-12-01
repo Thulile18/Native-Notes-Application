@@ -1,57 +1,84 @@
 import { StyleSheet } from "react-native";
-import { COLORS } from "../constants/theme";
+import { COLORS, FONT_SIZES, RADIUS, SPACING } from "../constants/theme";
 
-// Styles shared by many screens.
+// Styles shared by many screens (Repetition).
 export const globalStyles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "column",
     justifyContent: "center",
-    padding: 20,
+    padding: SPACING.large,
     backgroundColor: COLORS.background,
   },
+  card: {
+    backgroundColor: COLORS.card,
+    padding: SPACING.large,
+    borderRadius: RADIUS,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
   title: {
-    fontSize: 28,
+    fontSize: FONT_SIZES.title,
     fontWeight: "bold",
     textAlign: "center",
-    marginBottom: 20,
-    color: COLORS.text,
+    marginBottom: SPACING.small,
+    color: COLORS.primary,
+  },
+  subtitle: {
+    fontSize: FONT_SIZES.body,
+    textAlign: "center",
+    marginBottom: SPACING.large,
+    color: COLORS.grey,
   },
   label: {
-    fontSize: 16,
-    marginBottom: 5,
+    fontSize: FONT_SIZES.body,
+    fontWeight: "bold",
+    marginBottom: SPACING.small,
     color: COLORS.text,
   },
   input: {
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 5,
-    padding: 10,
-    marginBottom: 15,
-    fontSize: 16,
+    borderRadius: RADIUS,
+    padding: SPACING.medium,
+    marginBottom: SPACING.medium,
+    fontSize: FONT_SIZES.body,
+    color: COLORS.text,
   },
   button: {
     backgroundColor: COLORS.primary,
-    padding: 12,
-    borderRadius: 5,
+    paddingVertical: SPACING.medium,
+    borderRadius: RADIUS,
     alignItems: "center",
-    marginBottom: 10,
+    marginBottom: SPACING.small,
   },
   buttonText: {
     color: COLORS.white,
-    fontSize: 16,
+    fontSize: FONT_SIZES.body,
     fontWeight: "bold",
   },
   linkText: {
     color: COLORS.primary,
     textAlign: "center",
-    fontSize: 16,
-    marginTop: 10,
+    fontSize: FONT_SIZES.body,
+    fontWeight: "bold",
+    marginTop: SPACING.small,
   },
   errorText: {
     color: COLORS.danger,
-    marginBottom: 10,
+    backgroundColor: COLORS.dangerLight,
+    padding: SPACING.small,
+    borderRadius: RADIUS,
+    marginBottom: SPACING.medium,
+    textAlign: "center",
+  },
+  successText: {
+    color: COLORS.success,
+    backgroundColor: COLORS.successLight,
+    padding: SPACING.small,
+    borderRadius: RADIUS,
+    marginBottom: SPACING.medium,
     textAlign: "center",
   },
 });
