@@ -8,7 +8,14 @@ import {
   View,
 } from "react-native";
 import { Href, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import { CATEGORIES, COLORS } from "../../src/constants/theme";
+import {
+  CATEGORIES,
+  CATEGORY_COLORS,
+  COLORS,
+  FONT_SIZES,
+  RADIUS,
+  SPACING,
+} from "../../src/constants/theme";
 import { useAuth } from "../../src/context/AuthContext";
 import { globalStyles } from "../../src/styles/globalStyles";
 import { Note } from "../../src/types";
@@ -20,11 +27,11 @@ export default function NoteFormScreen() {
 
   // id is only there when we are editing. category is the tab we came from.
   const { id, category } = useLocalSearchParams<{ id?: string; category?: string }>();
-
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(CATEGORIES[0]);
   const [error, setError] = useState("");
+
   // Runs every time this page is shown. It fills in the form (edit)
   // or clears the form (add).
   useFocusEffect(
@@ -101,55 +108,63 @@ export default function NoteFormScreen() {
   return (
     <ScrollView style={styles.scroll}>
       <View style={styles.container}>
-        <Text style={globalStyles.title}>{id ? "Edit Note" : "Add Note"}</Text>
+        <View style={globalStyles.card}>
+          <Text style={globalStyles.title}>{id ? "Edit Note" : "Add Note"}</Text>
+          <Text style={globalStyles.subtitle}>
+            {id ? "Change your note below" : "Write something new"}
+          </Text>
 
-        {error !== "" && <Text style={globalStyles.errorText}>{error}</Text>}
+          {error !== "" && <Text style={globalStyles.errorText}>{error}</Text>}
 
-        <Text style={globalStyles.label}>Title (optional)</Text>
-        <TextInput
-          style={globalStyles.input}
-          value={title}
-          onChangeText={setTitle}
-        />
+          <Text style={globalStyles.label}>Title (optional)</Text>
+          <TextInput
+            style={globalStyles.input}
+            value={title}
+            onChangeText={setTitle}
+          />
 
-        <Text style={globalStyles.label}>Note</Text>
-        <TextInput
-          style={[globalStyles.input, styles.textArea]}
-          value={text}
-          onChangeText={setText}
-          multiline={true}
-        />
+          <Text style={globalStyles.label}>Note</Text>
+          <TextInput
+            style={[globalStyles.input, styles.textArea]}
+            value={text}
+            onChangeText={setText}
+            multiline={true}
+          />
 
-        <Text style={globalStyles.label}>Category</Text>
-        <View style={styles.categoryRow}>
-          {CATEGORIES.map((item) => (
-            <TouchableOpacity
-              key={item}
-              style={[
-                styles.categoryButton,
-                selectedCategory === item && styles.categoryButtonSelected,
-              ]}
-              onPress={() => setSelectedCategory(item)}
-            >
-              <Text
+          <Text style={globalStyles.label}>Category</Text>
+          <View style={styles.categoryRow}>
+            {CATEGORIES.map((item) => (
+              <TouchableOpacity
+                key={item}
                 style={[
-                  styles.categoryText,
-                  selectedCategory === item && styles.categoryTextSelected,
+                  styles.categoryButton,
+                  selectedCategory === item && {
+                    backgroundColor: CATEGORY_COLORS[item],
+                    borderColor: CATEGORY_COLORS[item],
+                  },
                 ]}
+                onPress={() => setSelectedCategory(item)}
               >
-                {item}
-              </Text>
-            </TouchableOpacity>
-          ))}
+                <Text
+                  style={[
+                    styles.categoryText,
+                    selectedCategory === item && styles.categoryTextSelected,
+                  ]}
+                >
+                  {item}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <TouchableOpacity style={globalStyles.button} onPress={handleSave}>
+            <Text style={globalStyles.buttonText}>Save</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={handleCancel}>
+            <Text style={globalStyles.linkText}>Cancel</Text>
+          </TouchableOpacity>
         </View>
-
-        <TouchableOpacity style={globalStyles.button} onPress={handleSave}>
-          <Text style={globalStyles.buttonText}>Save</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={handleCancel}>
-          <Text style={globalStyles.linkText}>Cancel</Text>
-        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -163,7 +178,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "column",
-    padding: 20,
+    padding: SPACING.medium,
   },
   textArea: {
     height: 150,
@@ -172,24 +187,22 @@ const styles = StyleSheet.create({
   categoryRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 20,
+    marginBottom: SPACING.large,
   },
   categoryButton: {
     flex: 1,
-    padding: 10,
-    marginHorizontal: 3,
+    paddingVertical: SPACING.small,
+    marginHorizontal: SPACING.small / 2,
     borderWidth: 1,
-    borderColor: COLORS.primary,
-    borderRadius: 5,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS,
     alignItems: "center",
     backgroundColor: COLORS.white,
   },
-  categoryButtonSelected: {
-    backgroundColor: COLORS.primary,
-  },
   categoryText: {
-    color: COLORS.primary,
+    color: COLORS.text,
     fontWeight: "bold",
+    fontSize: FONT_SIZES.body,
   },
   categoryTextSelected: {
     color: COLORS.white,
