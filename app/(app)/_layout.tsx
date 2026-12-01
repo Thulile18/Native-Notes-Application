@@ -5,7 +5,18 @@ import { COLORS } from "../../src/constants/theme";
 
 export default function AppLayout() {
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: COLORS.primary }}>
+    <Tabs
+      screenOptions={{
+        // Header at the top
+        headerStyle: { backgroundColor: COLORS.primary },
+        headerTintColor: COLORS.white,
+        headerTitleStyle: { fontWeight: "bold" },
+        // Tab bar at the bottom
+        tabBarActiveTintColor: COLORS.primary,
+        tabBarInactiveTintColor: COLORS.grey,
+        tabBarLabelStyle: { fontWeight: "bold" },
+      }}
+    >
       <Tabs.Screen
         name="work"
         options={{
